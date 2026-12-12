@@ -17,7 +17,7 @@
     "@fuuz-sims/sdk": "https://github.com/Fuuz-Deployment/factory-sim-sdk/releases/download/v1.0.2/fuuz-sims-sdk-1.0.2.tgz",
     "mqtt": "5.16.1",
     "protobufjs": "8.8.1",
-    "@plant-sim/mqtt-factory": "https://codeload.github.com/Fuuz-Deployment/factory-sim-mqtt-factory/tar.gz/17d6f003f5359e0326267a07fe7b3b229b13a42a"
+    "@plant-sim/mqtt-factory": "https://codeload.github.com/Fuuz-Deployment/factory-sim-mqtt-factory/tar.gz/refs/tags/v1.4.0"
   },
   "devDependencies": {
     "aedes": "1.2.0"
