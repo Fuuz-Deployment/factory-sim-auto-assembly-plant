@@ -16,7 +16,7 @@ import { Aedes } from 'aedes';
 import { main } from '../src/main.mjs';
 
 const INTERVAL = 1500;
-const PROTO = new URL('../../mqtt-factory/proto/sparkplug_b.proto', import.meta.url);
+const PROTO = new URL('../node_modules/@plant-sim/mqtt-factory/proto/sparkplug_b.proto', import.meta.url);
 const Payload = protobuf.parse(fs.readFileSync(PROTO, 'utf8'), { keepCase: true }).root.lookupType('org.eclipse.tahu.protobuf.Payload');
 const dec = buf => Payload.toObject(Payload.decode(buf), { longs: Number, defaults: false });
 const enc = obj => Buffer.from(Payload.encode(Payload.fromObject(obj)).finish());

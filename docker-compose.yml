@@ -1,6 +1,5 @@
 # MQTT auto plant: its own Eclipse Mosquitto broker + the plant publisher (UNS JSON + Sparkplug B 3.0).
-# Runs alone:       docker compose -p plant-sims -f apps/mqtt-auto-plant/docker-compose.yml up -d --build   (from sims/)
-# or with the rest: docker compose up -d --build                                                          (from sims/, root compose)
+# Runs alone:       docker compose up -d --build   (from source, for development; the installer uses install/docker-compose.yml)
 #
 # On the plant-floor network: broker 172.30.0.95:1883, publisher 172.30.0.94 (UI 8080).
 # From the PC: broker localhost:1885 (websockets ws://localhost:9002), UI http://localhost:7094.
@@ -27,11 +26,11 @@ services:
     restart: unless-stopped
 
   mqtt-auto-plant:
-    build: { context: ../.., dockerfile: apps/mqtt-auto-plant/Dockerfile }
-    image: plant-sim/mqtt-auto-plant:0.1.0
+    build: .
+    image: plant-sim-mqtt-auto-plant:dev
     hostname: mqtt-auto-plant
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       PRESET: ${MQTT_AUTO_PLANT_PRESET:-acme-spartanburg}
       DEVICE_NAME: ${MQTT_AUTO_PLANT_DEVICE_NAME:-}

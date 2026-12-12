@@ -134,5 +134,5 @@ cd sims
 BROKER_URL=mqtt://localhost:1885 node apps/mqtt-auto-plant/src/main.mjs     # UI on http://localhost:8080
 npm test -w @plant-sim/mqtt-auto-plant                                         # aedes broker in-process, ~10 s
 npm run make-preset -w @plant-sim/mqtt-auto-plant                              # regenerate the preset
-docker compose -p plant-sims -f apps/mqtt-auto-plant/docker-compose.yml up -d --build   # broker + plant, UI :7094
+docker compose up -d --build            # from source, on the plant-floor network
 ```

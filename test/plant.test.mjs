@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { Simulator } from '@plant-sim/sim-core';
+import { Simulator } from '@fuuz-sims/sdk';
 import { PlantRuntime } from '../src/plant.mjs';
 import { validateAddress, validateSettings } from '../src/server/index.mjs';
 import { validVin } from '../src/vin.mjs';
