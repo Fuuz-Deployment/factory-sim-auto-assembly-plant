@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "factory-sim-auto-assembly-plant",
+  "name": "Factory Sim Auto Assembly Plant",
+  "type": "app",
+  "tagline": "Devices and a live dashboard in Fuuz for the Automotive assembly plant (MQTT) simulator of the Factory Simulation Suite.",
+  "categories": [
+    "Manufacturing"
+  ],
+  "hosting": {
+    "cloud": {
+      "supported": true,
+      "minVersion": "",
+      "notes": "Needs the mqtt-auto-plant simulator and its device gateway, paired as sims-gateway"
+    },
+    "onprem": {
+      "supported": true,
+      "minVersion": "",
+      "notes": "Needs the mqtt-auto-plant simulator and its device gateway, paired as sims-gateway"
+    },
+    "edge": {
+      "supported": false,
+      "minVersion": "",
+      "notes": ""
+    }
+  },
+  "package": {
+    "asset": "*.fuuz"
+  },
+  "dependsOn": []
+}
