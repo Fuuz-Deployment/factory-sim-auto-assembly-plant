@@ -30,7 +30,16 @@
         "body": "Factory Sim Auto Assembly Plant Package adds the devices, data flows and Auto Assembly Plant Dashboard, already pointed at this simulator."
       }
     ],
-    "screenshots": []
+    "screenshots": [
+      {
+        "file": "images/photo-1.jpg",
+        "caption": "Reference photo: a car body moving down a vehicle assembly line. Photo: Martin Geiger on Unsplash."
+      },
+      {
+        "file": "images/photo-2.jpg",
+        "caption": "Reference photo: an automated assembly line with tooling fixtures. Photo: Homa Appliances on Unsplash."
+      }
+    ]
   },
   "pricing": {
     "model": "free",
