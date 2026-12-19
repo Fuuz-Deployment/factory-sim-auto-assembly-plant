@@ -4,12 +4,25 @@
   "title": "Automotive assembly plant (MQTT)",
   "ui": 7094,
   "ports": [
-    1885,
     7094
   ],
   "short": "AutoPlant",
-  "needs": [],
+  "needs": [
+    "broker"
+  ],
   "bundles": [
     "discrete"
-  ]
+  ],
+  "env": {
+    "PRESET": "acme-spartanburg",
+    "BROKER_URL": "mqtt://localhost:1883"
+  },
+  "fuuz": {
+    "package": "Plant Sim Auto Assembly Plant",
+    "packageVersion": "1.1.3",
+    "dashboardRoute": "/simsAutoPlant/plantSimAutoAssemblyPlantDashboard",
+    "devices": [
+      "simsAutoPlantMqtt"
+    ]
+  }
 }

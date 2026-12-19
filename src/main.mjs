@@ -1,6 +1,6 @@
 /*
  * mqtt-auto-plant: an automotive OEM vehicle assembly plant (ACME Motors, Spartanburg) publishing
- * UNS JSON and Sparkplug B 3.0 to its own Mosquitto broker. See ../README.md and PROTOCOL.md.
+ * UNS JSON and Sparkplug B 3.0 to an MQTT broker (the shared one under the fuuz-sim app). See ../README.md and PROTOCOL.md.
  *
  * Environment (plus the core's: PRESET, STATE_FILE, UI_PORT, DEVICE_NAME, SEED, TIME_FACTOR):
  *   BROKER_URL   default broker (the brokerUrl setting overrides it)   default mqtt://localhost:1883
