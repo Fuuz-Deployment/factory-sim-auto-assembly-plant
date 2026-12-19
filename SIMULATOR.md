@@ -1,6 +1,6 @@
 # MQTT automotive plant simulator (ACME Motors, Spartanburg)
 
-A vehicle assembly plant publishing to its own MQTT broker the way a modern OEM plant feeds a
+A vehicle assembly plant publishing to an MQTT broker the way a modern OEM plant feeds a
 Unified Namespace: **UNS JSON** topics `acme/spartanburg/<area>/<device>/<metric>` (retained) and
 **Sparkplug B 3.0** (group `ACME-Spartanburg`, one edge node per shop, one device per cell), both
 from the same plant model. Every metric is published **every 5 s** (setting); andon, line states,
@@ -9,9 +9,9 @@ Manual checks: [ACCEPTANCE.md](ACCEPTANCE.md).
 
 | | |
 |---|---|
-| Broker (compose `auto-broker`) | `eclipse-mosquitto:2.1.4-alpine`, anonymous, `172.30.0.95:1883` on plant-floor, host port **1885** |
-| Publisher (compose `mqtt-auto-plant`) | `172.30.0.94`, config UI + API on host port **7094**; an MQTT client, no protocol port |
-| Default broker | `BROKER_URL=mqtt://auto-broker:1883`, or the **Broker URL** setting |
+| Broker | the shared MQTT broker (in Docker next to the Fuuz gateway): `mqtt://localhost:1883` from the simulator, `mqtt://mqtt-broker:1883` from the gateway |
+| Publisher | config UI + API on port **7094**; an MQTT client, no protocol port |
+| Default broker | `BROKER_URL=mqtt://localhost:1883`, or the **Broker URL** setting |
 
 ## The plant (`presets/acme-spartanburg.json`, 23 devices, 240 tags)
 
@@ -36,8 +36,8 @@ State codes (every `State`): `0 IDLE, 1 RUNNING, 2 STARVED, 3 BLOCKED, 4 FAULT, 
 
 ## Fuuz subscriptions
 
-Fuuz device: driver **mqttClient**, broker `mqtt://172.30.0.95:1883` (from the gateway on plant-floor;
-`mqtt://localhost:1885` from the PC), anonymous, no TLS. Two subscriptions:
+Fuuz device: driver **mqttClient**, broker `mqtt://mqtt-broker:1883` (from the gateway, which runs in Docker
+next to the broker; `mqtt://localhost:1883` from the PC), anonymous, no TLS. Two subscriptions:
 
 | Subscription | Config |
 |---|---|
@@ -127,12 +127,18 @@ not reconnect MQTT): `startTime` (ISO; empty = now), `utcOffsetH` (−5), `first
 `robotMtbfS` (5400, per cell × 3), `paintMtbfS`, `gaMtbfS`, `pressScrapRate`, `paintDefectBase`,
 `weldDefectKa`, `tipDressWelds`, `capLifeDresses`, `capChangeS`, `eolRepairS`.
 
-## Run
+## Run from source
+
+Node.js 22 or later, and an MQTT broker (the fuuz-sim app uses the shared one on `localhost:1883`). From the repo
+root:
 
 ```
-cd sims
-BROKER_URL=mqtt://localhost:1885 node apps/mqtt-auto-plant/src/main.mjs     # UI on http://localhost:8080
-npm test -w @plant-sim/mqtt-auto-plant                                         # aedes broker in-process, ~10 s
-npm run make-preset -w @plant-sim/mqtt-auto-plant                              # regenerate the preset
-docker compose up -d --build            # from source, on the plant-floor network
+npm ci
+npm test                                   # aedes broker in-process, ~10 s
+PRESET=acme-spartanburg BROKER_URL=mqtt://localhost:1883 UI_PORT=7094 npm start
+npm run make-preset                        # regenerate the preset
 ```
+
+`npm start` runs `node src/main.mjs`. The environment it reads: `BROKER_URL` (default `mqtt://localhost:1883`; the
+Broker URL setting overrides it), plus the core's `PRESET`, `STATE_FILE`, `UI_PORT`, `DEVICE_NAME`, `SEED` and
+`TIME_FACTOR`. The fuuz-sim app starts it with the environment in [install/sim.json](install/sim.json).

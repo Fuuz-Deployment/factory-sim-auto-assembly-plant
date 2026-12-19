@@ -5,16 +5,16 @@ and the MQTT side against an in-process aedes broker (MQTT 3.1.1). This list nee
 real consumers and the Fuuz gateway.
 
 ## 1. Stack
-- [ ] `docker compose -p plant-sims -f apps/mqtt-auto-plant/docker-compose.yml up -d --build` (from `sims/`) starts
-      `auto-broker` (172.30.0.95) and `mqtt-auto-plant` (172.30.0.94); the plant container is healthy.
+- [ ] With the shared MQTT broker up on `localhost:1883`, turn the simulator on in the fuuz-sim app (or run it from
+      source with the environment in `install/sim.json`, SIMULATOR.md).
 - [ ] `curl http://localhost:7094/api/health` answers; the UI shows 23 devices and 240 tags live; Clients shows
       29 MQTT sessions (6 Sparkplug edge nodes, 23 UNS devices).
-- [ ] `mosquitto_sub -h localhost -p 1885 -t 'acme/spartanburg/#' -v` shows ~250 retained topics at once and
+- [ ] `mosquitto_sub -h localhost -p 1883 -t 'acme/spartanburg/#' -v` shows ~250 retained topics at once and
       traffic every 5 s; `-t 'spBv1.0/ACME-Spartanburg/#'` shows births and DDATA.
-- [ ] Restart `auto-broker`: sessions reconnect (bdSeq + 1), retained UNS values survive (persistence).
+- [ ] Restart the broker: sessions reconnect (bdSeq + 1), retained UNS values survive (persistence).
 
 ## 2. Fuuz gateway (mqttClient driver)
-- [ ] Device: broker `mqtt://172.30.0.95:1883`, anonymous. Subscription `{ topics: ['acme/spartanburg/#'], payloadEncoding: 'json' }`
+- [ ] Device: broker `mqtt://mqtt-broker:1883`, anonymous. Subscription `{ topics: ['acme/spartanburg/#'], payloadEncoding: 'json' }`
       delivers every message with its topic and parsed `{value, timestamp, quality, unit}`.
 - [ ] The dashboard parser splits `acme/spartanburg/<area>/<device>/<metric>` correctly for metrics with `/`
       (`Station1/VIN`, `Latest/Station`, `Plant/OEE`).
